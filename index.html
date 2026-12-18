@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <meta name="description" content="Discover considered finds for your everyday, from independent style to useful tech and home essentials." />
+    <title>Gather &amp; Goods — Good things, gathered</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">A little something extra: complimentary shipping on orders over $75</div>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="Gather and Goods home">gather<span>&amp;</span>goods<span class="wordmark-dot">.</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#shop">Shop all</a><a href="#shop" data-nav-category="Clothing">Clothing</a><a href="#shop" data-nav-category="Home">Home</a><a href="#shop" data-nav-category="Tech">Tech</a><a href="#about">Our story</a>
+      </nav>
+      <div class="header-actions">
+        <label class="search-box"><span class="sr-only">Search products</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="search-input" type="search" placeholder="Search" /></label>
+        <button id="cart-open" class="cart-trigger" aria-label="Open shopping bag">Bag <span id="cart-count">0</span></button>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy"><span class="eyebrow">A little bit of everything</span><h1>Good things,<br /><em>gathered.</em></h1><p>Thoughtful finds for the way you live. Explore independent style, everyday essentials, and the little things that make a house feel like home.</p><a class="button button-dark" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a><div class="hero-note"><span class="note-mark">✳</span> Curated with care, made to be kept.</div></div>
+        <div class="hero-art" role="img" aria-label="A bright, warm still life of home and lifestyle goods"><div class="hero-image"></div><div class="hero-sticker"><span>GOOD<br />FINDS</span><span class="sticker-star">✳</span></div><div class="hero-caption">The everyday, a little more lovely.</div></div>
+      </section>
+      <section class="category-strip" aria-label="Shop by category">
+        <a href="#shop" class="category-card category-clothing" data-category="Clothing"><span class="category-icon">✳</span><span>Clothing</span><span class="category-arrow">↗</span></a>
+        <a href="#shop" class="category-card category-home" data-category="Home"><span class="category-icon">⌂</span><span>Home</span><span class="category-arrow">↗</span></a>
+        <a href="#shop" class="category-card category-tech" data-category="Tech"><span class="category-icon">◉</span><span>Tech</span><span class="category-arrow">↗</span></a>
+        <a href="#shop" class="category-card category-living" data-category="Lifestyle"><span class="category-icon">☼</span><span>Lifestyle</span><span class="category-arrow">↗</span></a>
+        <a href="#shop" class="category-card category-accessories" data-category="Accessories"><span class="category-icon">◇</span><span>Accessories</span><span class="category-arrow">↗</span></a>
+      </section>
+      <section class="shop-section" id="shop">
+        <div class="section-heading"><div><span class="eyebrow">The good stuff</span><h2>Find your new <em>favorite.</em></h2></div><p>Useful, beautiful, and just a little unexpected.</p></div>
+        <div class="shop-toolbar"><div class="filter-list" id="filter-list" aria-label="Filter products by category"><button class="filter-button active" data-filter="All">Everything <span class="filter-count">08</span></button><button class="filter-button" data-filter="Clothing">Clothing</button><button class="filter-button" data-filter="Home">Home</button><button class="filter-button" data-filter="Tech">Tech</button><button class="filter-button" data-filter="Lifestyle">Lifestyle</button><button class="filter-button" data-filter="Accessories">Accessories</button></div><label class="sort-wrap">Sort by <select id="sort-select" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label></div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p id="empty-state" class="empty-state" hidden>No finds match that search. Try another word or category.</p>
+      </section>
+      <section class="story-band" id="about"><div class="story-mark">g<span>&amp;</span>g</div><div><span class="eyebrow">A note from us</span><h2>More meaning.<br /><em>Less scrolling.</em></h2></div><p>We believe the best things aren't always the loudest. So we bring together useful, well-made pieces from makers and brands we love — all in one happy little place.</p><a href="#shop" class="text-link">A little more about us <span>↗</span></a></section>
+      <section class="newsletter"><span class="eyebrow">The good-news letter</span><h2>A good thing in your <em>inbox.</em></h2><p>Fresh finds, small joys, and 10% off your first order.</p><form id="newsletter-form"><label class="sr-only" for="email-input">Your email address</label><input id="email-input" type="email" placeholder="Your email address" required /><button type="submit" aria-label="Subscribe">Count me in <span>→</span></button></form><span id="newsletter-message" class="newsletter-message" aria-live="polite"></span></section>
+    </main>
+    <footer class="site-footer"><a class="wordmark" href="#home">gather<span>&amp;</span>goods<span class="wordmark-dot">.</span></a><span>Good things for everyday life.</span><span>© 2025 Gather &amp; Goods</span></footer>
+    <div id="cart-overlay" class="cart-overlay" hidden></div>
+    <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-header"><div><span class="eyebrow">Your good finds</span><h2>Your bag <span id="drawer-count">(0)</span></h2></div><button id="cart-close" class="icon-button" aria-label="Close shopping bag">×</button></div><div id="cart-items" class="cart-items"></div><div id="cart-empty" class="cart-empty"><span>✳</span><p>Your bag is taking a little breather.</p><button id="keep-shopping" class="text-link">Find something lovely <span>↗</span></button></div><div id="cart-footer" class="cart-footer"><div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div><p>Shipping and any applicable taxes are calculated at checkout.</p><button id="checkout-button" class="button button-dark checkout-button">Continue to checkout <span>→</span></button><span class="demo-note">Demo store — checkout is not connected.</span></div></aside>
+  </body>
+</html>
